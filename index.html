@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>James Kyle Adem Español | Junior Network Engineer</title>
+  <style>
+    :root {
+      --navy: #0f2544;
+      --navy-mid: #1a3a66;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 6px 18px rgba(15, 37, 68, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Desktop single-viewport layout */
+    .page-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 12px;
+    }
+
+    /* Header / Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-md);
+      flex-wrap: wrap;
+    }
+
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 260px;
+      flex: 1;
+    }
+
+    .monogram {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .hero-text h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .hero-role {
+      font-size: 0.9rem;
+      color: #bfdbfe;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .hero-summary {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      margin-top: 4px;
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      color: #f1f5f9;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .chip:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--navy);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #e2e8f0;
+      transform: translateY(-1px);
+    }
+
+    /* Main Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card.grow {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--navy);
+      padding-bottom: 7px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .item-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .body-text {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+    }
+
+    /* Skills */
+    .skill-group {
+      margin-bottom: 10px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      background: var(--surface-alt);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    /* Experience & Projects Grids */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .sub-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sub-card ul {
+      padding-left: 16px;
+      margin-top: 4px;
+    }
+
+    .sub-card li {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .sub-card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-tech {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 2px 0;
+    }
+
+    /* Tablet & Mobile Accessibility */
+    @media (max-width: 1024px) {
+      .bento {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        align-items: flex-start;
+        width: 100%;
+      }
+
+      .contact-row {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page-shell {
+        padding: 10px 12px 18px;
+        min-height: auto;
+        gap: 10px;
+      }
+
+      .hero {
+        padding: 16px;
+      }
+
+      .hero-identity {
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .monogram {
+        width: 46px;
+        height: 46px;
+        font-size: 1.05rem;
+      }
+
+      .hero-text h1 {
+        font-size: 1.25rem;
+      }
+
+      .btn-primary {
+        width: 100%;
+        padding: 10px 16px;
+        font-size: 0.9rem;
+      }
+
+      .chip {
+        padding: 6px 11px;
+        font-size: 0.8rem;
+      }
+
+      .exp-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- Header / Hero -->
+    <header class="hero">
+      <div class="hero-identity">
+        <div class="monogram" aria-hidden="true">JE</div>
+        <div class="hero-text">
+          <h1>James Kyle Adem Español</h1>
+          <div class="hero-role">Junior Network Engineer &amp; BSIT Graduate &bull; Lapu-Lapu / Cebu City</div>
+          <p class="hero-summary">
+            Hands-on IT professional experienced in enterprise networking, LAN/WAN routing and switching, VLAN segmentation, Layer 1–7 troubleshooting, and workflow automation across Windows and Linux environments.
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <div class="contact-row">
+          <a href="tel:+639554214832" class="chip">+63-955-421-4832</a>
+          <a href="mailto:espanoljameskyle623@gmail.com" class="chip">espanoljameskyle623@gmail.com</a>
+        </div>
+        <a href="Español_James_Kyle_Resume.pdf" class="btn-primary" download>Download Resume (PDF)</a>
+      </div>
+    </header>
+
+    <!-- Single-Screen Bento Layout -->
+    <main class="bento">
+
+      <!-- Left Column -->
+      <div class="column">
+        <section class="card" aria-labelledby="edu-title">
+          <h2 class="section-title" id="edu-title">Education &amp; Honors</h2>
+          <span class="badge">Dean's Lister</span>
+          <div class="item-title">BS in Information Technology</div>
+          <div class="item-meta">University of Cebu - Lapu-Lapu and Mandaue &bull; July 30, 2026</div>
+          <p class="body-text">
+            <strong>Coursework:</strong> Computer Networks, Systems Administration, Operating Systems, Database Management, Information Security.
+          </p>
+        </section>
+
+        <section class="card grow" aria-labelledby="skills-title">
+          <h2 class="section-title" id="skills-title">Technical &amp; Core Skills</h2>
+
+          <div class="skill-group">
+            <span class="skill-label">Networking &amp; Connectivity</span>
+            <div class="tags">
+              <span class="tag">Routing &amp; Switching</span>
+              <span class="tag">VLANs</span>
+              <span class="tag">IP Addressing</span>
+              <span class="tag">DNS / DHCP</span>
+              <span class="tag">LAN / WAN</span>
+              <span class="tag">VPN</span>
+              <span class="tag">Layer 1–7 Troubleshooting</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <span class="skill-label">Systems, Automation &amp; Tools</span>
+            <div class="tags">
+              <span class="tag">Windows Server &amp; Client</span>
+              <span class="tag">Linux Systems</span>
+              <span class="tag">PowerShell</span>
+              <span class="tag">Python</span>
+              <span class="tag">Bash</span>
+              <span class="tag">APIs &amp; Webhooks</span>
+              <span class="tag">Network Monitoring</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <span class="skill-label">Professional Strengths</span>
+            <div class="tags">
+              <span class="tag">Analytical Troubleshooting</span>
+              <span class="tag">Technical Documentation</span>
+              <span class="tag">Collaboration</span>
+              <span class="tag">Time Management</span>
+              <span class="tag">End-User Support</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="cert-title">
+          <h2 class="section-title" id="cert-title">Training &amp; Certifications</h2>
+          <div class="item-title">CCNA Training Certificate</div>
+          <div class="item-meta">Cisco Certified Network Associate Training</div>
+          <p class="body-text">
+            Enterprise networking fundamentals, IP connectivity, routing and switching concepts, and structured troubleshooting workflows.
+          </p>
+        </section>
+      </div>
+
+      <!-- Right Column -->
+      <div class="column">
+        <section class="card grow" aria-labelledby="exp-title">
+          <h2 class="section-title" id="exp-title">Work Experience</h2>
+          <div class="exp-grid">
+            <article class="sub-card">
+              <div class="item-title">Junior Network Engineer</div>
+              <div class="item-meta">ClockWorkOrange Luxury Suites (IT Dept.) &bull; Cebu<br />Feb 13, 2024 – Mar 24, 2027</div>
+              <ul>
+                <li>Configured, deployed, and maintained LAN/WAN infrastructure, switches, routers, and VLAN segmentation for reliable connectivity.</li>
+                <li>Monitored network health, availability, and capacity; diagnosed and resolved Layer 1–7, wireless coverage, and endpoint issues.</li>
+                <li>Maintained accurate network topologies, IP addressing records, and standard operating documentation for technical teams.</li>
+              </ul>
+            </article>
+
+            <article class="sub-card">
+              <div class="item-title">Technical &amp; Automation Support</div>
+              <div class="item-meta">WatchDog Automation &bull; Cebu<br />Part-Time Technical Specialist</div>
+              <ul>
+                <li>Automated routine technical and operational workflows to improve response consistency and reduce manual configuration tasks.</li>
+                <li>Diagnosed and resolved hardware, network, and system connectivity issues across connected workstations and devices.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="proj-title">
+          <h2 class="section-title" id="proj-title">Projects &amp; Work Samples</h2>
+          <div class="projects-grid">
+            <article class="sub-card">
+              <div class="item-title">FacilityWatch System</div>
+              <div class="item-meta">2026 &bull; Capstone / Web System</div>
+              <p class="body-text">
+                Developed and documented a web-based monitoring system to track facility assets and operational status using structured database records.
+              </p>
+              <div class="project-tech">PHP &bull; MySQL &bull; JavaScript</div>
+            </article>
+
+            <article class="sub-card">
+              <div class="item-title">VLAN &amp; LAN Segmentation</div>
+              <div class="item-meta">Network Operations</div>
+              <p class="body-text">
+                Segmented network traffic across operational and guest/endpoint zones with IP allocation maps and diagnostic documentation.
+              </p>
+              <div class="project-tech">Routing &bull; Switching &bull; VLANs</div>
+            </article>
+
+            <article class="sub-card">
+              <div class="item-title">Workflow &amp; Diagnostic Scripts</div>
+              <div class="item-meta">Technical Automation</div>
+              <p class="body-text">
+                Built scripts and automated checks to streamline repetitive tasks, verify connectivity health, and support rapid troubleshooting.
+              </p>
+              <div class="project-tech">PowerShell &bull; Python &bull; Bash</div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      James Kyle Adem Español &bull; Online Resume &amp; Portfolio &bull; IT Network Engineer – Corporate Connectivity
+    </footer>
+
+  </div>
+</body>
+</html>
